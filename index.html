@@ -3,183 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Begoña Sostoa · Senior Product Analyst</title>
-<meta name="description" content="Senior Product Analyst in Madrid. Experimentation, KPI frameworks and AI-powered analytics. Ex-Financial Times, Remote.com and eduki.">
+<title>Begoña Sostoa · AI-powered product analytics</title>
+<meta name="description" content="Senior Product Analyst in Madrid. I build AI agents that monitor KPIs, explain changes and write the weekly analysis, so product squads get fast, trusted answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfaf8;
-    --surface: #ffffff;
-    --text: #1d2327;
-    --muted: #5c666d;
-    --line: #e4e1dc;
-    --accent: #134f5c;
-    --accent-soft: #e3eef0;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
+    --paper: #f4f7f7; --paper-2: #dcebef; --surface: #ffffff; --text: #1f2b33; --muted: #5b6b74;
+    --line: #dbe6e8; --dot: #d3e1e4;
+    --ink: #e8f1f3; --ink-2: #ffffff; --ink-text: #1f2b33; --ink-muted: #5b6b74;
+    --teal: #1f6a70; --orange: #2a7f86; --peach: #5f9fc0; --orange-soft: #e3f0f4; --teal-soft: #dcebef;
+    --grid: rgba(42,127,134,.07); --edge: rgba(42,127,134,.28); --on-accent: #ffffff;
+    --shadow: 0 1px 2px rgba(31,43,51,.04), 0 8px 24px rgba(31,43,51,.06);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #12171a; --surface: #1a2125; --text: #e7ecee; --muted: #9aa6ad;
-      --line: #2b353a; --accent: #7cc3cf; --accent-soft: #1f3338; --shadow: none;
+      --paper: #121c21; --paper-2: #16242a; --surface: #1b2a31; --text: #e8eff1; --muted: #9fb2b9;
+      --line: #27383f; --dot: #1e2e35; --ink: #16242a; --ink-2: #20333b; --ink-text: #e8eff1; --ink-muted: #9fb2b9;
+      --teal: #8fd0d5; --orange: #6fc2c9; --peach: #9cc3d6; --orange-soft: #1d323a; --teal-soft: #20333b;
+      --grid: rgba(111,194,201,.06); --edge: rgba(111,194,201,.3); --on-accent: #121c21; --shadow: none;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #12171a; --surface: #1a2125; --text: #e7ecee; --muted: #9aa6ad;
-    --line: #2b353a; --accent: #7cc3cf; --accent-soft: #1f3338; --shadow: none;
+    --paper: #121c21; --paper-2: #16242a; --surface: #1b2a31; --text: #e8eff1; --muted: #9fb2b9;
+      --line: #27383f; --dot: #1e2e35; --ink: #16242a; --ink-2: #20333b; --ink-text: #e8eff1; --ink-muted: #9fb2b9;
+      --teal: #8fd0d5; --orange: #6fc2c9; --peach: #9cc3d6; --orange-soft: #1d323a; --teal-soft: #20333b;
+      --grid: rgba(111,194,201,.06); --edge: rgba(111,194,201,.3); --on-accent: #121c21; --shadow: none;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0; color: var(--text); background-color: var(--paper);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s;
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3.serif { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
-  nav .brand { font-weight: 700; text-decoration: none; color: var(--text); }
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent);
+        backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .brand { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; color: var(--ink-text); text-decoration: none; }
+  nav .brand span { color: var(--peach); }
+  nav .right { display: flex; align-items: center; gap: 22px; }
   nav .links { display: flex; gap: 22px; }
-  nav .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav .links a:hover { color: var(--accent); }
-
-  header.hero { padding: 84px 0 56px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .02em; margin: 0 0 14px; }
-  h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 20px; }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lead { color: var(--muted); font-size: 19px; max-width: 620px; margin: 0 0 28px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
-         text-decoration: none; border: 1.5px solid var(--accent); }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.ghost { color: var(--accent); }
-  .avatar { width: 190px; height: 190px; border-radius: 50%; background: var(--accent-soft);
-            display: grid; place-items: center; font-size: 56px; font-weight: 700; color: var(--accent);
-            border: 1px solid var(--line); overflow: hidden; }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .avatar.photo { width: 230px; height: 230px; border: 4px solid var(--surface);
-                  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.10); }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
-           border-bottom: 1px solid var(--line); margin: 0 0 72px; }
-  .stat { padding: 22px 16px; }
-  .stat + .stat { border-left: 1px solid var(--line); }
-  .stat b { display: block; font-size: 28px; letter-spacing: -.01em; }
-  .stat > span { color: var(--muted); font-size: 14px; }
-
-  section { padding: 0 0 72px; }
-  h2 { font-size: 28px; letter-spacing: -.01em; margin: 0 0 8px; }
-  .section-intro { color: var(--muted); margin: 0 0 28px; }
-
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-          box-shadow: var(--shadow); display: flex; flex-direction: column; }
-  .tag { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-  .tag strong { color: var(--accent); font-weight: 600; }
-  .metric { font-size: 34px; font-weight: 700; color: var(--accent); letter-spacing: -.02em; line-height: 1.1; }
-  .metric-label { font-size: 14px; color: var(--muted); margin: 4px 0 16px; }
-  .card h3 { font-size: 19px; margin: 0 0 8px; }
-  .card p { margin: 0; color: var(--text); font-size: 16px; }
-  .card .tools { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--muted); }
-
-  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
-  .job { position: relative; padding: 0 0 26px 26px; }
-  .job::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px;
-                 border-radius: 50%; background: var(--accent); }
-  .job h3 { margin: 0; font-size: 18px; }
-  .job .meta { color: var(--muted); font-size: 15px; }
-  .job p { margin: 6px 0 0; font-size: 16px; }
-
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .skills div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .skills h3 { margin: 0 0 6px; font-size: 16px; }
-  .skills p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  .tool-groups { display: grid; gap: 22px; }
-  .tool-group h3 { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { display: inline-flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; border: 1px solid var(--line);
-          border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500;
-          transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-  .chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-                box-shadow: 0 6px 16px rgba(0,0,0,.07); }
-  .chip .logo { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid #e8e6e1;
-                display: grid; place-items: center; flex: none; }
-  .chip .logo img { width: 17px; height: 17px; display: block; }
-  .chip .logo.full { overflow: hidden; border: none; }
-  .chip .logo.full img { width: 100%; height: 100%; object-fit: cover; }
-  .chip .logo.fallback { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; font-size: 13px; }
-  @media (prefers-reduced-motion: reduce) { .chip, .chip:hover { transition: none; transform: none; } }
-
-  .contact { background: var(--accent-soft); border-radius: 20px; padding: 40px; text-align: center; }
-  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; }
-
-  /* ---------- effects ---------- */
-  body { transition: background .3s, color .3s; }
-  header.hero { position: relative; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-             -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 35%, #000 70%, transparent 100%);
-                     mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 35%, #000 70%, transparent 100%); }
-  .hero-bg svg { width: 100%; height: 100%; }
-  .hero-bg .ln { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .hero-bg .control { stroke: var(--muted); stroke-opacity: .35; stroke-width: 2; animation: draw 10s ease-in-out infinite; }
-  .hero-bg .variant { stroke: var(--accent); stroke-opacity: .6; stroke-width: 2.5; animation: draw 10s ease-in-out .6s infinite; }
-  .hero-bg .band { fill: var(--accent); opacity: 0; animation: band 10s ease-in-out .6s infinite; }
-  .hero-bg .dot { fill: var(--accent); opacity: 0; animation: band 10s ease-in-out .6s infinite; }
-  @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; }
-                    88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-  @keyframes band { 0%, 45% { opacity: 0; } 60%, 85% { opacity: .12; } 100% { opacity: 0; } }
-  .hero-bg .dot { animation-name: dot; }
-  @keyframes dot { 0%, 52% { opacity: 0; } 58%, 86% { opacity: .8; } 100% { opacity: 0; } }
-
-  .js .fade-in { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .js .fade-in.visible { opacity: 1; transform: none; }
-  .cards .card:nth-child(2n) { transition-delay: .08s; }
-
-  .card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-                box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 14px 30px rgba(0,0,0,.08); }
-
-  .btn { display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
-  .btn svg { width: 15px; height: 15px; transition: transform .2s ease; }
-  .btn:hover svg { transform: translateX(3px); }
-  .btn.ghost:hover { background: var(--accent-soft); }
-
-  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px;
-                  border-radius: 50%; display: grid; place-items: center; cursor: pointer; margin-left: 18px; }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  nav .links a { color: var(--ink-muted); text-decoration: none; font-size: 15px; }
+  nav .links a:hover { color: var(--ink-text); }
+  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--ink-text); width: 36px; height: 36px;
+                  border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .theme-toggle:hover { border-color: var(--orange); color: var(--orange); }
   .theme-toggle svg { width: 17px; height: 17px; }
   .theme-toggle .sun { display: none; }
   :root[data-theme="dark"] .theme-toggle .sun { display: block; }
   :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-  nav .right { display: flex; align-items: center; }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero-bg .ln { animation: none; stroke-dashoffset: 0; opacity: 1; }
-    .hero-bg .band, .hero-bg .dot { animation: none; opacity: .12; }
-    .js .fade-in { opacity: 1; transform: none; transition: none; }
-    .card, .card:hover { transition: none; transform: none; }
-  }
+  /* hero */
+  header.hero { background: var(--ink); color: var(--ink-text); position: relative; overflow: hidden; padding: 72px 0 84px; }
+  header.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 1;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .eyebrow { color: var(--orange); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--peach); box-shadow: 0 0 0 0 rgba(95,159,192,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(95,159,192,.55); } 70% { box-shadow: 0 0 0 10px rgba(95,159,192,0); } 100% { box-shadow: 0 0 0 0 rgba(95,159,192,0); } }
+  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.06; margin: 0 0 22px; }
+  h1 em { font-style: italic; color: var(--orange); }
+  .lead { color: var(--ink-muted); font-size: 19px; max-width: 560px; margin: 0 0 30px; }
+  .lead b { color: var(--ink-text); font-weight: 600; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+         text-decoration: none; border: 1.5px solid var(--orange); transition: background .2s, color .2s, transform .2s; }
+  .btn svg { width: 15px; height: 15px; transition: transform .2s ease; }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn.primary { background: var(--orange); color: var(--on-accent); }
+  .btn.primary:hover { transform: translateY(-1px); }
+  .btn.ghost { color: var(--ink-text); border-color: color-mix(in srgb, var(--orange) 35%, transparent); }
+  .btn.ghost:hover { border-color: var(--ink-text); }
 
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  /* agent network diagram */
+  .network { width: 100%; height: auto; display: block; }
+  .network .edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+  .network .src rect, .network .sq rect { fill: var(--ink-2); stroke: var(--line); }
+  .network text { font-family: Inter, sans-serif; font-size: 12.5px; fill: var(--ink-text); }
+  .network .sq text { font-weight: 600; }
+  .network .label { font-family: "JetBrains Mono", monospace; font-size: 10.5px; fill: var(--ink-muted); letter-spacing: .08em; }
+  .network .hub-ring { fill: none; stroke: var(--orange); stroke-opacity: .45; transform-origin: 262px 180px; animation: ring 3s ease-out infinite; }
+  .network .hub-ring.r2 { animation-delay: 1.5s; }
+  @keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+  .network .hub { fill: var(--orange); }
+  .network .hub-text { fill: var(--on-accent); font-weight: 700; font-size: 13px; }
+  .network .pkt-in { fill: var(--peach); }
+  .network .pkt-out { fill: var(--orange); }
+  .network .tick { fill: var(--peach); opacity: 0; animation: tick 6s infinite; }
+  @keyframes tick { 0%, 55% { opacity: 0; } 62%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line);
+           border-radius: 18px; margin: -38px 0 70px; position: relative; z-index: 2; box-shadow: var(--shadow); }
+  .stat { padding: 22px 22px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 600; color: var(--teal); line-height: 1.1; }
+  .stat > span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 0 0 80px; }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 0 0 10px; line-height: 1.15; }
+  .kicker { color: var(--peach); margin: 0 0 10px; }
+  .section-intro { color: var(--muted); margin: 0 0 30px; max-width: 640px; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; background: var(--surface);
+           border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); }
+  .about img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
+  .about p { margin: 0 0 10px; }
+  .about p:last-child { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* model: one analyst, many squads */
+  .model { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; position: relative; box-shadow: var(--shadow); }
+  .step .num { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--orange); letter-spacing: .08em; }
+  .step h3 { font-family: Fraunces, Georgia, serif; font-size: 23px; margin: 6px 0 8px; }
+  .step p { margin: 0; font-size: 16px; }
+
+  /* agents */
+  .agents { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .agent { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink-text); border-radius: 16px; padding: 20px; position: relative; overflow: hidden;
+           transition: transform .25s ease; }
+  .agent:hover { transform: translateY(-4px); }
+  .agent .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .agent .status { display: inline-flex; align-items: center; gap: 7px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--orange); letter-spacing: .06em; }
+  .agent .status i { width: 7px; height: 7px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 8px #5fd38d; }
+  .agent .when { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-muted); }
+  .agent h3 { font-size: 17px; margin: 0 0 6px; }
+  .agent p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+  .guardrails { margin-top: 18px; background: var(--orange-soft); border-radius: 16px; padding: 18px 22px; font-size: 15px; }
+  .guardrails b { color: var(--text); }
+
+  /* cases */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+          display: flex; flex-direction: column; transition: transform .25s ease, border-color .25s ease; }
+  .card:hover { transform: translateY(-4px); border-color: var(--teal); }
+  .tag { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .tag strong { color: var(--teal); font-weight: 600; }
+  .metric { font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 600; color: var(--orange); line-height: 1.1; }
+  .metric-label { font-size: 14px; color: var(--muted); margin: 4px 0 16px; }
+  .card h3 { font-size: 19px; margin: 0 0 8px; }
+  .card p { margin: 0; font-size: 16px; }
+  .card .tools { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+  /* timeline */
+  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
+  .job { position: relative; padding: 0 0 26px 26px; }
+  .job::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--peach); }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job .meta { color: var(--muted); font-size: 15px; }
+  .job p { margin: 6px 0 0; font-size: 16px; }
+
+  /* tools */
+  .tool-groups { display: grid; gap: 22px; }
+  .tool-group h3 { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; border: 1px solid var(--line);
+          border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500;
+          transition: transform .2s ease, border-color .2s ease; }
+  .chip:hover { transform: translateY(-2px); border-color: var(--teal); }
+  .chip .logo { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid #e8e2d6; display: grid; place-items: center; flex: none; }
+  .chip .logo img { width: 17px; height: 17px; display: block; }
+  .chip .logo.full { overflow: hidden; border: none; }
+  .chip .logo.full img { width: 100%; height: 100%; object-fit: cover; }
+  .chip .logo.fallback { color: #fff; font-weight: 700; font-size: 13px; }
+
+  /* contact */
+  .contact { background: var(--ink); color: var(--ink-text); border-radius: 24px; padding: 48px 32px; text-align: center; position: relative; overflow: hidden; }
+  .contact h2 { color: var(--ink-text); }
+  .contact p { color: var(--ink-muted); max-width: 560px; margin: 0 auto 24px; }
+
+  footer { padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-  @media (max-width: 760px) {
+  /* motion */
+  .js .fade-in { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .fade-in.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .fade-in { opacity: 1; transform: none; transition: none; }
+    .eyebrow .pulse, .network .hub-ring, .network .tick { animation: none; }
+    .network .tick { opacity: 1; }
+    .card, .agent, .chip { transition: none; }
+  }
+
+  @media (max-width: 860px) {
     nav .links { display: none; }
-    header.hero { padding: 52px 0 40px; }
     .hero-grid { grid-template-columns: 1fr; }
-    .avatar, .avatar.photo { width: 120px; height: 120px; font-size: 34px; order: -1; }
+    header.hero { padding: 48px 0 76px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(3) { border-left: none; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .cards, .skills { grid-template-columns: 1fr; }
-    .contact { padding: 28px 20px; }
+    .model, .agents, .cards { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 24px; }
   }
 </style>
 </head>
@@ -187,13 +213,13 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Begoña Sostoa</a>
+    <a class="brand" href="#top">Begoña Sostoa<span>.</span></a>
     <div class="right">
       <div class="links">
+        <a href="#model">How I work</a>
+        <a href="#agents">Agents</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#tools">Tools</a>
         <a href="#contact">Contact</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch light or dark mode">
@@ -205,50 +231,168 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <svg viewBox="0 0 1200 420" preserveAspectRatio="none"><g transform="translate(0 95)">
-      <path class="band" d="M560 250 C700 230 820 190 960 150 C1060 122 1130 100 1200 88 L1200 160 C1130 170 1060 186 960 205 C820 232 700 262 560 270 Z"/>
-      <path class="ln control" pathLength="1" d="M0 300 C120 292 220 308 340 296 C460 284 520 272 600 268 C720 262 820 276 940 266 C1040 258 1120 262 1200 256"/>
-      <path class="ln variant" pathLength="1" d="M0 300 C120 292 220 308 340 296 C460 284 520 272 600 262 C720 246 820 206 940 178 C1040 154 1120 134 1200 122"/>
-      <circle class="dot" cx="1140" cy="132" r="5"/>
-    </g></svg>
-  </div>
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Senior Product Analyst · Madrid</p>
-      <h1>I help product teams make decisions they can <em>trust</em>.</h1>
-      <p class="lead">Nearly 10 years in product analytics at the Financial Times, Remote.com and eduki. I build clear KPI frameworks, run valid experiments, and use AI agents to automate the analysis that repeats every week.</p>
+      <p class="eyebrow mono"><span class="pulse"></span>AI-powered product analytics · Madrid</p>
+      <h1>I build analytics <em>agents</em> so every product squad gets answers it can trust.</h1>
+      <p class="lead">Senior Product Analyst with nearly 10 years at the Financial Times, Remote.com and eduki. My AI agents watch the KPIs, explain what changed and write the weekly analysis, so <b>one analyst can support many squads</b> and spend the time on the decisions that matter.</p>
       <div class="buttons">
-        <a class="btn primary" href="#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn primary" href="#agents">See my agents <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/bsostoa">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
-    <div class="avatar photo"><img src="foto.jpg" alt="Portrait of Begoña Sostoa in London" width="800" height="800"></div>
+
+    <svg class="network" viewBox="0 0 520 360" role="img" aria-label="Diagram: events, warehouse, experiments and Jira feed AI agents, which send weekly answers to five product squads">
+      <text class="label" x="14" y="26">DATA</text>
+      <text class="label" x="222" y="26">AGENTS</text>
+      <text class="label" x="400" y="26">PRODUCT SQUADS</text>
+
+      <path id="i1" class="edge" d="M112 75 C180 75 190 180 218 180"/>
+      <path id="i2" class="edge" d="M112 145 C170 145 190 180 218 180"/>
+      <path id="i3" class="edge" d="M112 215 C170 215 190 180 218 180"/>
+      <path id="i4" class="edge" d="M112 285 C180 285 190 180 218 180"/>
+      <path id="o1" class="edge" d="M306 180 C350 180 360 60 398 60"/>
+      <path id="o2" class="edge" d="M306 180 C350 180 360 120 398 120"/>
+      <path id="o3" class="edge" d="M306 180 L398 180"/>
+      <path id="o4" class="edge" d="M306 180 C350 180 360 240 398 240"/>
+      <path id="o5" class="edge" d="M306 180 C350 180 360 300 398 300"/>
+
+      <g class="src"><rect x="14" y="57" width="98" height="36" rx="10"/><text x="30" y="80">Events</text></g>
+      <g class="src"><rect x="14" y="127" width="98" height="36" rx="10"/><text x="30" y="150">Warehouse</text></g>
+      <g class="src"><rect x="14" y="197" width="98" height="36" rx="10"/><text x="30" y="220">Experiments</text></g>
+      <g class="src"><rect x="14" y="267" width="98" height="36" rx="10"/><text x="30" y="290">Jira</text></g>
+
+      <circle class="hub-ring" cx="262" cy="180" r="44" stroke-width="2"/>
+      <circle class="hub-ring r2" cx="262" cy="180" r="44" stroke-width="2"/>
+      <circle class="hub" cx="262" cy="180" r="44"/>
+      <text class="hub-text" x="262" y="176" text-anchor="middle">AI</text>
+      <text class="hub-text" x="262" y="193" text-anchor="middle">agents</text>
+
+      <g class="sq"><rect x="398" y="42" width="108" height="36" rx="10"/><text x="414" y="65">Search</text><circle class="tick" cx="492" cy="60" r="4"/></g>
+      <g class="sq"><rect x="398" y="102" width="108" height="36" rx="10"/><text x="414" y="125">Discovery</text><circle class="tick" cx="492" cy="120" r="4" style="animation-delay:.3s"/></g>
+      <g class="sq"><rect x="398" y="162" width="108" height="36" rx="10"/><text x="414" y="185">Checkout</text><circle class="tick" cx="492" cy="180" r="4" style="animation-delay:.6s"/></g>
+      <g class="sq"><rect x="398" y="222" width="108" height="36" rx="10"/><text x="414" y="245">CRM</text><circle class="tick" cx="492" cy="240" r="4" style="animation-delay:.9s"/></g>
+      <g class="sq"><rect x="398" y="282" width="108" height="36" rx="10"/><text x="414" y="305">AI product</text><circle class="tick" cx="492" cy="300" r="4" style="animation-delay:1.2s"/></g>
+
+      <circle class="pkt-in" r="4"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#i1"/></animateMotion></circle>
+      <circle class="pkt-in" r="4"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#i2"/></animateMotion></circle>
+      <circle class="pkt-in" r="4"><animateMotion dur="3s" begin="2s" repeatCount="indefinite"><mpath href="#i3"/></animateMotion></circle>
+      <circle class="pkt-in" r="4"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#i4"/></animateMotion></circle>
+      <circle class="pkt-out" r="4.5"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+      <circle class="pkt-out" r="4.5"><animateMotion dur="2.4s" begin=".9s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle>
+      <circle class="pkt-out" r="4.5"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+      <circle class="pkt-out" r="4.5"><animateMotion dur="2.4s" begin="1.9s" repeatCount="indefinite"><mpath href="#o4"/></animateMotion></circle>
+      <circle class="pkt-out" r="4.5"><animateMotion dur="2.4s" begin="2.4s" repeatCount="indefinite"><mpath href="#o5"/></animateMotion></circle>
+    </svg>
   </div>
 </header>
 
 <div class="wrap">
   <div class="stats fade-in">
-    <div class="stat"><b>~<span class="count" data-to="10">10</span> years</b><span>in product analytics</span></div>
-    <div class="stat"><b><span class="count" data-to="4">4</span> promotions</b><span>in 7 years at the FT</span></div>
-    <div class="stat"><b><span class="count" data-to="200">200</span> / year</b><span>experiments at the FT</span></div>
-    <div class="stat"><b><span class="count" data-to="4">4</span> countries</b><span>lived, studied and worked</span></div>
+    <div class="stat"><b><span class="count" data-to="8">8</span></b><span>scheduled analytics agents</span></div>
+    <div class="stat"><b><span class="count" data-to="5">5</span> squads</b><span>supported at the same time (eduki)</span></div>
+    <div class="stat"><b><span class="count" data-to="10">10</span>+ squads</b><span>used my attribution model (FT)</span></div>
+    <div class="stat"><b><span class="count" data-to="200">200</span>/yr</b><span>experiments at the FT</span></div>
   </div>
 </div>
 
+<section id="about">
+  <div class="wrap">
+    <div class="about fade-in">
+      <img src="foto.jpg" alt="Portrait of Begoña Sostoa in London" width="800" height="800">
+      <div>
+        <p><b>Hi, I'm Begoña.</b> I started as the first Product Analyst at the Financial Times and was promoted 4 times in 7 years, up to Experimentation &amp; Optimisation Manager. Since then I have focused on one question: how can analytics keep up with many product squads at once?</p>
+        <p>My answer is a mix of solid foundations (KPI trees, clean tracking, valid experiments) and AI agents that do the repetitive work. I have lived, studied and worked in Spain, the Czech Republic, Australia and the UK.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <p class="kicker mono">How I work</p>
+    <h2>One analyst, many squads</h2>
+    <p class="section-intro">Product squads move fast and each one has its own questions. This is how I give all of them fast, trusted answers.</p>
+    <div class="model">
+      <div class="step fade-in">
+        <span class="num">01 · FOUNDATION</span>
+        <h3>One shared map</h3>
+        <p>A KPI tree with exact formulas and one owner per metric, plus 2–3 drivers for each squad. Everyone looks at the same numbers.</p>
+      </div>
+      <div class="step fade-in">
+        <span class="num">02 · AUTOMATION</span>
+        <h3>Agents do the routine</h3>
+        <p>AI agents refresh the data, flag unusual moves, link them to releases and draft the weekly report for each squad.</p>
+      </div>
+      <div class="step fade-in">
+        <span class="num">03 · DECISIONS</span>
+        <h3>Time for what matters</h3>
+        <p>With the routine automated, I spend my time with the squads: designing experiments, reading results and deciding what to build next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <p class="kicker mono">AI agents</p>
+    <h2>What my agents do for each squad</h2>
+    <p class="section-intro">Built with Claude Code, custom skills and scheduled tasks, connected to the data warehouse, the experimentation platform, Notion, Slack and Jira.</p>
+    <div class="agents">
+      <div class="agent fade-in"><div class="top"><span class="status"><i></i>AUTOMATED</span><span class="when">Mondays</span></div>
+        <h3>KPI tree reporter</h3><p>Refreshes the data, explains which lever moved revenue, links each move to that week's releases and publishes the weekly KPI report.</p></div>
+      <div class="agent fade-in"><div class="top"><span class="status"><i></i>AUTOMATED</span><span class="when">Mondays</span></div>
+        <h3>Search squad analyst</h3><p>Links each release to its effect on search metrics and drafts a 2-minute update for the developers.</p></div>
+      <div class="agent fade-in"><div class="top"><span class="status"><i></i>AUTOMATED</span><span class="when">Mondays</span></div>
+        <h3>Funnel health monitor</h3><p>Reads the purchase funnel with and without bot traffic and flags the weeks that look unusual.</p></div>
+      <div class="agent fade-in"><div class="top"><span class="status"><i></i>AUTOMATED</span><span class="when">On demand</span></div>
+        <h3>Tracking reviewer</h3><p>Checks new tracking events against the team's naming convention and event catalogue before they ship.</p></div>
+    </div>
+    <div class="guardrails fade-in"><b>The rules every agent follows:</b> the statistics run in SQL, not in the language model · the agent explains, it never invents a cause · new reports go to me first · every number links back to its query.</div>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
-    <p class="section-intro">Problems I solved, what I did, and what changed.</p>
+    <p class="kicker mono">Selected work</p>
+    <h2>Problems I solved</h2>
+    <p class="section-intro">What was wrong, what I did, and what changed.</p>
     <div class="cards">
+
+      <article class="card fade-in">
+        <div class="tag"><strong>eduki</strong> · AI product launch</div>
+        <div class="metric">Launch-ready</div>
+        <div class="metric-label">measurement from day one</div>
+        <h3>Analytics for a new AI product</h3>
+        <p>I defined the KPIs, audited the tracking by hand before launch, built the launch dashboard and set benchmarks. Later analyses shaped the activation and pricing decisions.</p>
+        <div class="tools">KPI design · tracking audit · pricing model · quasi-experiment</div>
+      </article>
+
+      <article class="card fade-in">
+        <div class="tag"><strong>eduki</strong> · KPI framework</div>
+        <div class="metric">1 tree</div>
+        <div class="metric-label">for every product squad</div>
+        <h3>A KPI tree everyone uses</h3>
+        <p>Squads measured the same things in different ways. I built a KPI tree where every split is an exact equation and every metric has an owner. It became the structure of the monthly leadership review.</p>
+        <div class="tools">BigQuery · SQL · Statsig · log decomposition</div>
+      </article>
+
+      <article class="card fade-in">
+        <div class="tag"><strong>Remote.com</strong> · AI agents</div>
+        <div class="metric">Trusted</div>
+        <div class="metric-label">metrics for AI support agents</div>
+        <h3>Measuring AI agents in customer support</h3>
+        <p>Many teams worked on AI answers, but nobody knew how well the AI performed. I defined deflection, success and knowledge-gap metrics and built the dashboard teams used to follow it.</p>
+        <div class="tools">Sigma · dbt · Snowflake</div>
+      </article>
 
       <article class="card fade-in">
         <div class="tag"><strong>Financial Times</strong> · Experimentation</div>
         <div class="metric">200 / year</div>
-        <div class="metric-label">experiments, from a handful</div>
+        <div class="metric-label">experiments across product squads</div>
         <h3>Scaling experimentation</h3>
-        <p>Experimentation at the FT was small and ad hoc. I built the processes, governance and measurement frameworks to scale it, and led a team of 4 analysts. Teams could test more ideas and trust the results.</p>
-        <div class="tools">Optimizely · in-house randomisation · Bayesian, frequentist and sequential methods</div>
+        <p>I built the processes, governance and measurement frameworks that let many squads test ideas, and led a team of 4 analysts.</p>
+        <div class="tools">Optimizely · Bayesian, frequentist and sequential methods</div>
       </article>
 
       <article class="card fade-in">
@@ -256,44 +400,17 @@
         <div class="metric">10+ squads</div>
         <div class="metric-label">used the model</div>
         <h3>Engagement attribution</h3>
-        <p>Engagement was the North Star, but nobody could say which features moved it. I designed an attribution model that links product features to engagement. Product teams and senior leadership used it to size opportunities and compare features.</p>
-        <div class="tools">SQL · Looker · attribution methodology</div>
+        <p>Engagement was the North Star, but nobody could say which features moved it. My attribution model linked features to engagement and helped squads size opportunities.</p>
+        <div class="tools">SQL · Looker</div>
       </article>
 
       <article class="card fade-in">
         <div class="tag"><strong>Financial Times</strong> · Data quality</div>
         <div class="metric">Weeks → 1 day</div>
         <div class="metric-label">time to react to data issues</div>
-        <h3>Data anomaly detection</h3>
-        <p>Data problems could stay hidden for weeks. With a multidisciplinary team I built an anomaly detection system with time-series models and Slack alerts. Issues are now flagged the next day.</p>
-        <div class="tools">R · Shiny · time-series models · Slack</div>
-      </article>
-
-      <article class="card fade-in">
-        <div class="tag"><strong>Remote.com</strong> · AI product</div>
-        <div class="metric">Trusted</div>
-        <div class="metric-label">AI support metrics</div>
-        <h3>Measuring AI agents in customer support</h3>
-        <p>Many teams worked on AI answers for support, but nobody knew how well the AI performed. I defined deflection, success and knowledge-gap metrics and built the dashboard that became the main way teams followed AI performance.</p>
-        <div class="tools">Sigma · dbt · Snowflake · event data</div>
-      </article>
-
-      <article class="card fade-in">
-        <div class="tag"><strong>eduki</strong> · KPI framework</div>
-        <div class="metric">1 tree</div>
-        <div class="metric-label">for the whole product team</div>
-        <h3>A KPI tree everyone uses</h3>
-        <p>Teams measured the same things in different ways. I designed a KPI tree where every split is an exact equation and every metric has an owner. It became the structure of the monthly leadership KPI review.</p>
-        <div class="tools">BigQuery · SQL · Statsig · log decomposition</div>
-      </article>
-
-      <article class="card fade-in">
-        <div class="tag"><strong>eduki</strong> · AI-powered analytics</div>
-        <div class="metric">7 skills · 8 agents</div>
-        <div class="metric-label">automating weekly analysis</div>
-        <h3>An analytics workflow run by AI agents</h3>
-        <p>One analyst supported five product teams. I built custom Claude skills and scheduled agents that write the weekly KPI, search and funnel reports. The statistics stay in SQL; the agents only explain them.</p>
-        <div class="tools">Claude Code · BigQuery · Notion · Slack</div>
+        <h3>Anomaly detection</h3>
+        <p>Data problems could stay hidden for weeks. With a multidisciplinary team I built a detection system with time-series models and Slack alerts.</p>
+        <div class="tools">R · Shiny · Slack</div>
       </article>
 
     </div>
@@ -302,13 +419,14 @@
 
 <section id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
+    <p class="kicker mono">Experience</p>
+    <h2>Where I have done this</h2>
     <p class="section-intro">From a startup product role to leading experimentation at a global publisher.</p>
     <div class="timeline">
       <div class="job fade-in">
         <h3>Senior Product Analyst · eduki</h3>
         <div class="meta">Feb 2026 – Dec 2026 · Madrid (remote, Berlin-based EdTech)</div>
-        <p>KPI tree, experimentation standards, launch analytics for a new AI product, and AI-powered reporting.</p>
+        <p>Supported five product squads and a new AI product with a KPI tree, experimentation standards and AI-powered reporting.</p>
       </div>
       <div class="job fade-in">
         <h3>Senior Product Analyst · Remote.com</h3>
@@ -316,12 +434,12 @@
         <p>Analytics for AI agents in customer support, event taxonomies and tracking quality.</p>
       </div>
       <div class="job fade-in">
-        <h3>Product Analyst → Experimentation & Optimisation Manager · Financial Times</h3>
+        <h3>Product Analyst → Experimentation &amp; Optimisation Manager · Financial Times</h3>
         <div class="meta">May 2017 – Jun 2024 · London · 4 promotions</div>
-        <p>First Product Analyst in the data team. Scaled experimentation, built attribution and anomaly detection, and managed a team of 4.</p>
+        <p>First Product Analyst in the data team. Scaled experimentation across squads, built attribution and anomaly detection, and managed a team of 4.</p>
       </div>
       <div class="job fade-in">
-        <h3>Product Manager & Data Analyst · Lingokids</h3>
+        <h3>Product Manager &amp; Data Analyst · Lingokids</h3>
         <div class="meta">Sep 2015 – Sep 2016 · Madrid</div>
         <p>EdTech startup for children. Where I started in product analytics.</p>
       </div>
@@ -329,23 +447,9 @@
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>What I do best</h2>
-    <p class="section-intro">The work I enjoy and where I add the most value.</p>
-    <div class="skills fade-in">
-      <div><h3>Experimentation</h3><p>A/B test design and readouts, CUPED, sequential testing, power analysis, quasi-experiments.</p></div>
-      <div><h3>KPI frameworks</h3><p>KPI trees, North Star metrics, team drivers, and reporting that leaders read.</p></div>
-      <div><h3>Tracking and data quality</h3><p>Event taxonomies, tracking specs and QA across web and apps, bot traffic detection.</p></div>
-      <div><h3>Analytics engineering</h3><p>SQL, BigQuery, Snowflake, dbt, scheduled pipelines and cost control.</p></div>
-      <div><h3>AI-powered analytics</h3><p>Claude Code skills and scheduled agents that automate recurring analysis.</p></div>
-      <div><h3>Communication</h3><p>Clear stories for non-technical teams, from one-line Slack updates to leadership reviews.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="tools">
   <div class="wrap">
+    <p class="kicker mono">Stack</p>
     <h2>Tools I work with</h2>
     <p class="section-intro">The stack behind the work above.</p>
     <div class="tool-groups fade-in">
@@ -405,8 +509,9 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact fade-in">
+      <p class="kicker mono">Contact</p>
       <h2>Let's talk</h2>
-      <p>I am open to Senior and Lead Product Analyst roles in Madrid, hybrid or remote. I am happy to chat about experimentation, KPI frameworks or AI in analytics. The best way to reach me is LinkedIn. CV available on request.</p>
+      <p>I am open to Senior and Lead Product Analyst roles in Madrid, hybrid or remote, especially where AI and analytics meet. The best way to reach me is LinkedIn. CV available on request.</p>
       <div class="buttons" style="justify-content:center">
         <a class="btn primary" href="https://www.linkedin.com/in/bsostoa">Message me on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
@@ -426,12 +531,11 @@
     var root = document.documentElement;
     root.classList.add('js');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { var svg = document.querySelector('.network'); if (svg && svg.pauseAnimations) svg.pauseAnimations(); }
 
-    /* theme toggle (remembered per visitor when storage is available) */
     try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
     function currentTheme() {
-      return root.getAttribute('data-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     }
     root.setAttribute('data-theme', currentTheme());
     document.querySelector('.theme-toggle').addEventListener('click', function () {
@@ -440,21 +544,17 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
 
-    /* count-up numbers */
     function countUp(el) {
       var to = parseInt(el.getAttribute('data-to'), 10), start = null, dur = 1200;
       if (reduce) { el.textContent = to; return; }
       function step(t) {
         if (!start) start = t;
-        var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(to * eased);
+        var p = Math.min((t - start) / dur, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(step);
       }
-      el.textContent = '0';
-      requestAnimationFrame(step);
+      el.textContent = '0'; requestAnimationFrame(step);
     }
-
-    /* fade-in on scroll */
     if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
       return;
@@ -470,6 +570,5 @@
     document.querySelectorAll('.fade-in').forEach(function (el) { io.observe(el); });
   })();
 </script>
-
 </body>
 </html>
